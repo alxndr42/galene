@@ -608,7 +608,6 @@ textarea.form-reply {
     width: 20em;
     padding: 1em;
     margin: 2.5em auto;
-    height: 23em;
     background: #fcfcfc;
 }
 
@@ -625,6 +624,13 @@ textarea.form-reply {
 #test-camera {
     margin: 0 auto;
     width: 20em;
+}
+
+#test-camera summary {
+    border: 1px solid lightgrey;
+    border-radius: .25em;
+    text-align: center;
+    cursor: pointer;
 }
 
 #test-video {
@@ -752,7 +758,42 @@ h1 {
 }
 
 .switch-radio {
-    margin: 0;
+    margin: 5px 0;
+}
+
+.present-switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.present-switch input + label {
+    width: 100%;
+    padding: .255rem .75rem;
+    border: 1px solid;
+    border-color: #28a745;
+    border-radius: .25rem;
+    line-height: 1.5;
+}
+
+.present-switch input + label i {
+    width: 1em;
+    margin-right: .25em;
+    text-align: center;
+}
+
+.present-switch input + label:hover {
+    cursor: pointer;
+}
+
+.present-switch input:focus + label {
+    outline: 1px auto Highlight;
+    outline: 1px auto -webkit-focus-ring-color;
+}
+
+.present-switch input:checked + label {
+    color: #fff;
+    background-color: #218838;
+    border-color: #218838;
 }
 
 .invisible {
