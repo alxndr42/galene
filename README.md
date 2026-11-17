@@ -1,3 +1,33 @@
+## About this fork
+
+The `patches` branch in this fork collects improvements that have not been
+merged upstream:
+
+- [Improved device switch before login](https://github.com/alxndr42/galene/compare/master...alxndr42:galene:present-switch)  
+  ![Device switch in the login form](docs/device-switch-login.png)
+- [Outbound activity detection](https://github.com/alxndr42/galene/compare/master...alxndr42:galene:outbound-activity)
+  - Activity detection for the local microphone.
+  - Works in Chromium and Firefox 162 or later.
+- [Global user identities for password authentication](https://github.com/alxndr42/galene/compare/master...alxndr42:galene:global-users)
+  - Allows global user identities in addition to group-level ones.
+  - The `-group` argument for `galenectl` is optional in many cases.
+  - The Web UI is able to change global and group-level passwords.
+  - Permissions are still defined at the group level.
+  - Example:  
+    ```bash
+    galenectl create-user -user foo
+    galenectl set-password -user foo
+    galenectl create-group -group bar
+    galenectl create-user -group bar -user foo -permissions op
+    ```
+
+Please note:
+
+- The commits in this branch will change frequently, due to rebasing on upstream.
+- Report any issues related to the above changes in this fork, *not* upstream.
+
+---
+
 # The Galene videoconferencing system
 
 Galene is a fully-featured videoconferencing system that is easy to deploy
