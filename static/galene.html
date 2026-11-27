@@ -37,14 +37,14 @@
 
               <ul class="nav-menu">
                 <li>
-                  <button id="presentbutton" class="invisible btn btn-success">
-                    <i class="fas fa-play" aria-hidden="true"></i><span class="nav-text"> Enable</span>
-                  </button>
-                </li>
-                <li>
-                  <button id="unpresentbutton" class="invisible btn btn-cancel">
-                    <i class="fas fa-stop" aria-hidden="true"></i><span class="nav-text"> Disable</span>
-                  </button>
+                  <div id="device-switch" class="invisible device-switch">
+                    <input id="device-off" type="radio" name="device-radio" value="" checked/>
+                    <label for="device-off" class="stop"><i class="fas fa-cancel"></i></label>
+                    <input id="device-mike" type="radio" name="device-radio" value="mike"/>
+                    <label for="device-mike"><i class="fas fa-microphone"></i></label>
+                    <input id="device-both" type="radio" name="device-radio" value="both"/>
+                    <label for="device-both"><i class="fas fa-camera"></i></label>
+                  </div>
                 </li>
                 <li>
                   <div id="mutebutton" class="nav-link nav-button">
