@@ -449,28 +449,47 @@ function setViewportHeight() {
 addEventListener('resize', setViewportHeight);
 addEventListener('orientationchange', setViewportHeight);
 
-getButtonElement('presentbutton').onclick = async function(e) {
-    e.preventDefault();
-    let button = this;
-    if(!(button instanceof HTMLButtonElement))
-        throw new Error('Unexpected type for this.');
-    // there's a potential race condition here: the user might click the
-    // button a second time before the stream is set up and the button hidden.
-    button.disabled = true;
-    try {
-        let id = findUpMedia('camera');
-        if(!id)
-            await addLocalMedia();
-    } finally {
-        button.disabled = false;
-    }
-};
+document.getElementsByName('device-radio').forEach(input => {
+    input.addEventListener('change', async function(e) {
+        let settings = getSettings();
 
-getButtonElement('unpresentbutton').onclick = function(e) {
-    e.preventDefault();
-    closeUpMedia('camera');
-    resizePeers();
-};
+        if(e.target.value === 'both') {
+            if(settings.lastVideo) {
+                updateSettings({video: settings.lastVideo});
+                delSetting('lastVideo');
+            } else {
+                delSetting('video');
+            }
+            reflectSettings();
+
+            let id = findUpMedia('camera');
+            if(!id) {
+                await addLocalMedia();
+            } else {
+                replaceCameraStream();
+            }
+        } else if(e.target.value === 'mike') {
+            if(settings.video)
+                updateSettings({lastVideo: settings.video});
+            updateSettings({video: ''});
+            reflectSettings();
+
+            let id = findUpMedia('camera');
+            if(!id) {
+                await addLocalMedia();
+            } else {
+                replaceCameraStream();
+            }
+        } else {
+            if(settings.video)
+                updateSettings({lastVideo: settings.video});
+            updateDeviceSwitch(false, false);
+
+            closeUpMedia('camera');
+            resizePeers();
+        }
+    });
+});
 
 /**
  * @param {string} id
@@ -513,10 +532,7 @@ function setButtonsVisibility() {
     let mediacount = document.getElementById('peers').childElementCount;
     let mobilelayout = isMobileLayout();
 
-    // don't allow multiple presentations
-    setVisibility('presentbutton', canPresent && !local);
-    setVisibility('unpresentbutton', local);
-
+    setVisibility('device-switch', connected);
     setVisibility('mutebutton', !connected || canPresent);
 
     // allow multiple shared documents
@@ -527,6 +543,15 @@ function setButtonsVisibility() {
     setVisibility('simulcastform', canPresent);
 
     setVisibility('collapse-video', mediacount && mobilelayout);
+}
+
+function updateDeviceSwitch(video, audio) {
+    if(video)
+        getInputElement('device-both').checked = true;
+    else if(audio)
+        getInputElement('device-mike').checked = true;
+    else
+        getInputElement('device-off').checked = true;
 }
 
 /**
@@ -605,7 +630,7 @@ document.getElementById('mutebutton').onclick = function(e) {
     e.preventDefault();
     let localMute = getSettings().localMute;
     if (localMute && !findUpMedia('camera')) {
-        displayMessage('Please use Enable to enable your camera or microphone.');
+        displayMessage('Please enable your camera or microphone.');
     } else {
         localMute = !localMute;
         setLocalMute(localMute, true);
@@ -1388,6 +1413,7 @@ async function addLocalMedia(localId) {
         c.close();
     }
     setButtonsVisibility();
+    updateDeviceSwitch(video, audio);
 }
 
 let safariScreenshareDone = false;
@@ -2495,17 +2521,9 @@ async function gotJoined(kind, group, perms, status, data, error, message) {
                 delSetting('video');
             reflectSettings();
 
-            let button = getButtonElement('presentbutton');
-            button.disabled = true;
-            try {
-                await addLocalMedia();
-            } finally {
-                button.disabled = false;
-            }
+            await addLocalMedia();
         } else {
-            displayMessage(
-                "Press Enable to enable your camera or microphone"
-            );
+            updateDeviceSwitch(false, false);
         }
     }
 }

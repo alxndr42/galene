@@ -608,7 +608,6 @@ textarea.form-reply {
     width: 20em;
     padding: 1em;
     margin: 2.5em auto;
-    height: 23em;
     background: #fcfcfc;
 }
 
@@ -625,6 +624,13 @@ textarea.form-reply {
 #test-camera {
     margin: 0 auto;
     width: 20em;
+}
+
+#test-camera summary {
+    border: 1px solid lightgrey;
+    border-radius: .25em;
+    text-align: center;
+    cursor: pointer;
 }
 
 #test-video {
@@ -699,6 +705,53 @@ textarea.form-reply {
     margin-left: 0;
 }
 
+.device-switch {
+    background-color: #803a9e;
+    margin: 0 10px;
+    border-radius: .25em;
+    padding: 4px;
+    white-space: nowrap;
+}
+
+.device-switch input {
+    display: none;
+}
+
+.device-switch input + label {
+    color: #28a745;
+    border: 1px solid;
+    border-radius: .25em;
+    padding: 4px 12px;
+    font-size: 24px;
+}
+
+.device-switch input + label i {
+    min-width: 24px;
+    text-align: center;
+}
+
+.device-switch input + label:hover {
+    background-color: #702292;
+    cursor: pointer;
+}
+
+.device-switch input + label.stop {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.device-switch input:checked + label.stop {
+    color: #fff;
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+.device-switch input:checked + label {
+    color: #fff;
+    background-color: #218838;
+    border-color: #218838;
+}
+
 .header-title {
     float: left;
     margin: 0;
@@ -749,7 +802,42 @@ h1 {
 }
 
 .switch-radio {
-    margin: 0;
+    margin: 5px 0;
+}
+
+.present-switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.present-switch input + label {
+    width: 100%;
+    padding: .255rem .75rem;
+    border: 1px solid;
+    border-color: #28a745;
+    border-radius: .25rem;
+    line-height: 1.5;
+}
+
+.present-switch input + label i {
+    width: 1em;
+    margin-right: .25em;
+    text-align: center;
+}
+
+.present-switch input + label:hover {
+    cursor: pointer;
+}
+
+.present-switch input:focus + label {
+    outline: 1px auto Highlight;
+    outline: 1px auto -webkit-focus-ring-color;
+}
+
+.present-switch input:checked + label {
+    color: #fff;
+    background-color: #218838;
+    border-color: #218838;
 }
 
 .invisible {
@@ -775,14 +863,6 @@ h1 {
 
 #optionsdiv input[type="checkbox"] {
   vertical-align: middle;
-}
-
-#presentbutton, #unpresentbutton {
-    white-space: nowrap;
-    margin-right: 0.4em;
-    font-size: 1.1em;
-    text-align: left;
-    width: 5.8em;
 }
 
 #videoselect {
@@ -1219,9 +1299,14 @@ header .collapse:hover {
 }
 
 @media only screen and (max-width: 1024px) {
-    #presentbutton, #unpresentbutton {
-        width: auto;
+    .device-switch {
+        margin: 0 4px;
     }
+
+    .device-switch input + label {
+        padding: 4px 8px;
+    }
+
     .nav-link {
         margin: 0 4px;
         line-height: 1.5;
